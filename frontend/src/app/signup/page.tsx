@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Utensils, User, Smartphone, Lock, Check } from "lucide-react";
+import { Utensils, User, Smartphone, Lock, Check, MapPin } from "lucide-react";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import { useAuth } from "@/context/AuthContext";
@@ -19,6 +19,7 @@ interface RegisterApiResponse {
       name: string;
       phone: string;
       email?: string;
+      address?: string;
       role: string;
       status: string;
       avatar?: string;
@@ -32,6 +33,7 @@ export default function SignupPage() {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
+  const [address, setAddress] = useState("");
   const [password, setPassword] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -74,6 +76,7 @@ export default function SignupPage() {
         {
           name: fullName,
           phone: mobileNumber,
+          address: address.trim() || undefined,
           password: password,
           agreedPrivacyPolicy: true,
           agreedTermsAndConditions: true,
@@ -153,6 +156,14 @@ export default function SignupPage() {
             value={mobileNumber}
             onChange={(e) => setMobileNumber(e.target.value)}
             required
+          />
+
+          <Input
+            label="Delivery Address (Optional)"
+            icon={MapPin}
+            placeholder="House/Flat, Landmark, City, Pincode"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
           />
 
           <Input

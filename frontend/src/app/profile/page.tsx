@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, Phone, Mail, Edit3, ShoppingBag, Clock, LogOut, ShieldCheck, ChevronRight, Scale, FileText } from "lucide-react";
+import { User, Phone, Mail, Edit3, ShoppingBag, Clock, LogOut, ShieldCheck, ChevronRight, Scale, FileText, MapPin } from "lucide-react";
 import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import Button from "@/components/Button";
@@ -132,6 +132,16 @@ export default function ProfilePage() {
                   </div>
                   <span className="font-bold text-[#0B251C] truncate max-w-[180px]">
                     {user.email || "Not specified"}
+                  </span>
+                </div>
+
+                <div className="flex items-start justify-between p-3 rounded-2xl bg-gray-50/70 border border-gray-100">
+                  <div className="flex items-center gap-2.5 text-gray-600 font-medium shrink-0">
+                    <MapPin className="w-4 h-4 text-[#0B392B]" />
+                    <span>Saved Address</span>
+                  </div>
+                  <span className="font-bold text-[#0B251C] text-right truncate max-w-[200px] sm:max-w-[280px]">
+                    {user.address || "Not specified"}
                   </span>
                 </div>
               </div>

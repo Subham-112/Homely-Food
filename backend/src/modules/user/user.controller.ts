@@ -10,6 +10,7 @@ const registerSchema = z.object({
   name: z.string().min(1, "Name is required"),
   phone: z.string().min(1, "Phone number is required"),
   email: z.string().email("Invalid email address").optional().or(z.literal("")),
+  address: z.string().optional().or(z.literal("")),
   password: z
     .string()
     .min(6, "Password must be at least 6 characters long")
@@ -121,8 +122,8 @@ export class UserController {
       if (!req.user || !req.user._id) {
         throw new ApiError(401, "Unauthorized. User ID missing.");
       }
-      const { name, email, phone, avatar } = req.body;
-      const updatedProfile = await UserService.updateProfile(req.user._id, { name, email, phone, avatar });
+      const { name, email, phone, avatar, address } = req.body;
+      const updatedProfile = await UserService.updateProfile(req.user._id, { name, email, phone, avatar, address });
       res.status(200).json(new ApiResponse(200, updatedProfile, "Profile updated successfully"));
     } catch (error) {
       next(error);

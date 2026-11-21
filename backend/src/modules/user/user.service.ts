@@ -11,6 +11,7 @@ export class UserService {
     name: string;
     phone: string;
     email?: string;
+    address?: string;
     password?: string;
     agreedPrivacyPolicy?: boolean;
     agreedTermsAndConditions?: boolean;
@@ -28,11 +29,14 @@ export class UserService {
       }
     }
 
+    const cleanAddress = payload.address && payload.address.trim() ? payload.address.trim() : undefined;
+
     const hashedPassword = await hashPassword(payload.password || "123456");
     const user = await User.create({
       name: payload.name,
       phone: payload.phone,
       ...(cleanEmail ? { email: cleanEmail } : {}),
+      ...(cleanAddress ? { address: cleanAddress } : {}),
       password: hashedPassword,
       role: "user",
       status: "active",
@@ -91,6 +95,7 @@ export class UserService {
         name: user.name,
         phone: user.phone,
         email: user.email,
+        address: user.address,
         role: user.role,
         status: user.status,
         avatar: user.avatar,
@@ -130,6 +135,7 @@ export class UserService {
         name: user.name,
         phone: user.phone,
         email: user.email,
+        address: user.address,
         role: user.role,
         status: user.status,
         avatar: user.avatar,
@@ -158,10 +164,15 @@ export class UserService {
     return user;
   }
 
-  static async updateProfile(userId: string, payload: { name?: string; email?: string; phone?: string; avatar?: string }) {
+  static async updateProfile(userId: string, payload: { name?: string; email?: string; phone?: string; avatar?: string; address?: string }) {
     const user = await User.findById(userId);
     if (!user) {
       throw new ApiError(404, "User not found");
+    }
+
+    if (payload.address !== undefined) {
+      const cleanAddress = payload.address.trim();
+      user.address = cleanAddress === "" ? undefined : cleanAddress;
     }
 
     if (payload.email !== undefined) {

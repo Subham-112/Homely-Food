@@ -12,6 +12,7 @@ export interface IUser extends ISoftDeleteDocument {
   role: UserRole;
   status: UserStatus;
   avatar?: string;
+  address?: string;
   refreshToken?: string;
   welcomeRewardClaimed?: boolean;
   agreedPrivacyPolicy?: boolean;
@@ -53,6 +54,10 @@ const UserSchema: Schema<IUser> = new Schema(
     },
     avatar: {
       type: String,
+    },
+    address: {
+      type: String,
+      trim: true,
     },
     refreshToken: {
       type: String,

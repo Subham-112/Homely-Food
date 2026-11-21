@@ -17,6 +17,7 @@ export default function EditProfilePage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -27,6 +28,7 @@ export default function EditProfilePage() {
       setName(user.name || "");
       setEmail(user.email || "");
       setPhone(user.phone || "");
+      setAddress(user.address || "");
     }
   }, [user]);
 
@@ -46,6 +48,7 @@ export default function EditProfilePage() {
         name: name.trim(),
         email: email.trim(),
         phone: phone.trim(),
+        address: address.trim(),
       });
 
       setSuccessMsg("Profile updated successfully!");
@@ -122,6 +125,19 @@ export default function EditProfilePage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
+
+            <div className="flex flex-col gap-1.5 w-full">
+              <label className="text-sm font-semibold text-[#0B251C]">
+                Delivery Address
+              </label>
+              <textarea
+                rows={3}
+                placeholder="Enter your delivery address (House/Flat, Landmark, City, Pincode)"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className="w-full bg-white border border-[#E2E8F0] rounded-xl p-3.5 text-sm text-[#0F261C] placeholder:text-gray-400 focus:outline-none focus:border-[#0B392B] focus:ring-1 focus:ring-[#0B392B] transition-all resize-none"
+              />
+            </div>
 
             <div className="pt-2">
               <Button

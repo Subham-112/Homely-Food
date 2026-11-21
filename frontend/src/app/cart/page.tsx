@@ -74,7 +74,9 @@ export default function CartPage() {
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [orderType, setOrderType] = useState<"dine-in" | "delivery" | "pickup">("dine-in");
+  const [addressOption, setAddressOption] = useState<"saved" | "custom">("saved");
   const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [customAddress, setCustomAddress] = useState("");
   const [pickupTiming, setPickupTiming] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -180,6 +182,14 @@ export default function CartPage() {
     if (user) {
       if (user.name && !guestName) setGuestName(user.name);
       if (user.phone && !guestPhone) setGuestPhone(user.phone);
+      if (user.address) {
+        setDeliveryAddress(user.address);
+        setAddressOption("saved");
+      } else {
+        setAddressOption("custom");
+      }
+    } else {
+      setAddressOption("custom");
     }
   }, [user]);
 
@@ -404,7 +414,8 @@ export default function CartPage() {
         setFormError("Delivery pincode is required. Please select your pincode.");
         return;
       }
-      if (!deliveryAddress || !deliveryAddress.trim()) {
+      const effectiveAddress = addressOption === "saved" && user?.address ? user.address.trim() : customAddress.trim();
+      if (!effectiveAddress) {
         setFormError("Delivery address is required for delivery orders.");
         return;
       }
@@ -422,9 +433,10 @@ export default function CartPage() {
 
     setIsSubmitting(true);
     try {
+      const chosenAddress = addressOption === "saved" && user?.address ? user.address.trim() : customAddress.trim();
       const formattedDeliveryAddress =
         orderType === "delivery"
-          ? `${deliveryAddress.trim()} (Pincode: ${deliveryPincode})`
+          ? `${chosenAddress} (Pincode: ${deliveryPincode})`
           : undefined;
 
       const result = await placeOrder(guestName, guestPhone, {
@@ -1149,16 +1161,88 @@ export default function CartPage() {
                       </select>
                     </div>
 
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-2.5">
                       <span className="text-xs font-bold text-gray-700">Delivery Address *</span>
-                      <textarea
-                        required
-                        rows={2}
-                        placeholder="Enter full delivery address details..."
-                        value={deliveryAddress}
-                        onChange={(e) => setDeliveryAddress(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:border-[#0B392B]"
-                      />
+
+                      {/* Address Selection Option: 2 Bullet Points */}
+                      <div className="flex flex-col gap-2">
+                        {/* Option 1: Fixed entered address by customer while signup/profile */}
+                        <label
+                          className={`flex items-start gap-3 p-3 rounded-2xl border transition-all cursor-pointer ${
+                            addressOption === "saved"
+                              ? "bg-emerald-50/60 border-[#0B392B] ring-1 ring-[#0B392B]"
+                              : "bg-gray-50/70 border-gray-200 hover:bg-gray-50"
+                          } ${!user?.address ? "opacity-75" : ""}`}
+                        >
+                          <input
+                            type="radio"
+                            name="addressOption"
+                            value="saved"
+                            checked={addressOption === "saved"}
+                            onChange={() => setAddressOption("saved")}
+                            disabled={!user?.address}
+                            className="mt-0.5 text-[#0B392B] focus:ring-[#0B392B] w-4 h-4"
+                          />
+                          <div className="flex-1 text-xs">
+                            <div className="flex items-center justify-between">
+                              <span className="font-extrabold text-[#0B251C]">
+                                Saved Address
+                              </span>
+                              {user?.address && (
+                                <span className="text-[10px] font-bold text-[#0B392B] bg-emerald-100/80 px-2 py-0.5 rounded-full">
+                                  Default
+                                </span>
+                              )}
+                            </div>
+                            {user?.address ? (
+                              <p className="text-gray-600 mt-1 leading-relaxed break-words font-medium">
+                                {user.address}
+                              </p>
+                            ) : (
+                              <p className="text-gray-400 italic mt-1">
+                                No saved address found in profile. Please use custom address or update your profile.
+                              </p>
+                            )}
+                          </div>
+                        </label>
+
+                        {/* Option 2: Custom input field where customer can enter custom address */}
+                        <label
+                          className={`flex items-start gap-3 p-3 rounded-2xl border transition-all cursor-pointer ${
+                            addressOption === "custom"
+                              ? "bg-emerald-50/60 border-[#0B392B] ring-1 ring-[#0B392B]"
+                              : "bg-gray-50/70 border-gray-200 hover:bg-gray-50"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="addressOption"
+                            value="custom"
+                            checked={addressOption === "custom"}
+                            onChange={() => setAddressOption("custom")}
+                            className="mt-0.5 text-[#0B392B] focus:ring-[#0B392B] w-4 h-4"
+                          />
+                          <div className="flex-1 text-xs">
+                            <span className="font-extrabold text-[#0B251C]">
+                              Custom Address
+                            </span>
+                            <p className="text-gray-500 text-[11px] mt-0.5 mb-2">
+                              Deliver to a different or one-time address
+                            </p>
+                            {addressOption === "custom" && (
+                              <textarea
+                                required={addressOption === "custom"}
+                                rows={2}
+                                placeholder="Enter full custom delivery address (House/Flat, Landmark, Area)..."
+                                value={customAddress}
+                                onChange={(e) => setCustomAddress(e.target.value)}
+                                onClick={(e) => e.stopPropagation()}
+                                className="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl focus:outline-none focus:border-[#0B392B] bg-white transition-all resize-none shadow-2xs"
+                              />
+                            )}
+                          </div>
+                        </label>
+                      </div>
                     </div>
                   </>
                 )}
