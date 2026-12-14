@@ -11,7 +11,7 @@ import CategorySection from "@/components/home/CategorySection";
 import MenuListSection from "@/components/home/MenuListSection";
 import Footer from "@/components/Footer";
 
-import HomelyCoinCard from "@/components/HomelyCoinCard";
+import HomeCardsCarousel from "@/components/HomeCardsCarousel";
 
 import { useCart, MenuItem as CartMenuItem } from "@/context/CartContext";
 import { getMenuItems, MenuItem as ApiMenuItem } from "@/services/menuItemService";
@@ -307,8 +307,8 @@ export default function HomePage() {
         onScroll={handleScroll}
         className="flex-1 overflow-y-auto no-scrollbar p-3.5 sm:p-5 max-w-5xl w-full mx-auto flex flex-col gap-3 pb-24"
       >
-        {/* 0. User Homely Coin Wallet Card (Top Header Section) */}
-        {user && <HomelyCoinCard showActionLink={true} />}
+        {/* 0. User Homely Coin & Leaderboard Cards Carousel (Top Header Section) */}
+        {user && <HomeCardsCarousel />}
 
         {/* 1. Offers & Promotions Section (Top API Call) */}
         <OffersSection offers={activeOffers} />

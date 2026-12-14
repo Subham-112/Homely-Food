@@ -9,9 +9,13 @@ import { formatUTCToIST } from "@/utils/datetime";
 
 interface HomelyCoinCardProps {
   showActionLink?: boolean;
+  carouselMode?: boolean;
 }
 
-export const HomelyCoinCard: React.FC<HomelyCoinCardProps> = ({ showActionLink = false }) => {
+export const HomelyCoinCard: React.FC<HomelyCoinCardProps> = ({
+  showActionLink = false,
+  carouselMode = false,
+}) => {
   const { wallet } = useCoins();
 
   // Check if wallet balance expires within 3 days (72 hours)
@@ -40,7 +44,11 @@ export const HomelyCoinCard: React.FC<HomelyCoinCardProps> = ({ showActionLink =
   const expiryInfo = getExpiryNotice();
 
   return (
-    <div className="w-full shrink-0 bg-gradient-to-br from-[#0B392B] via-[#07281E] to-[#041A14] text-white rounded-2xl p-3.5 sm:p-6 shadow-xl relative overflow-hidden flex flex-col gap-3 border border-[#0B392B]/80 group">
+    <div
+      className={`w-full h-full shrink-0 bg-gradient-to-br from-[#0B392B] via-[#07281E] to-[#041A14] text-white rounded-2xl ${
+        carouselMode ? "py-3.5 px-9 sm:py-6 sm:px-12" : "p-3.5 sm:p-6"
+      } shadow-xl relative overflow-hidden flex flex-col justify-between gap-3 border border-[#0B392B]/80 group`}
+    >
       {/* Background Decorative Pattern & Glow */}
       <div className="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
       <div className="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-amber-500/10 blur-2xl pointer-events-none" />
